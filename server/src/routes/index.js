@@ -5,12 +5,14 @@ const authRoutes = require("./auth.routes");
 const listingRoutes = require("./listing.routes");
 const serviceRoutes = require("./service.routes");
 const uploadRoutes = require("./upload.routes");
+const favoriteRoutes = require("./favorite.routes");
 
 // ─── Mount sub-routers ────────────────────────────────────────────────────────
 router.use("/auth", authRoutes);
 router.use("/listings", listingRoutes);
 router.use("/services", serviceRoutes);
 router.use("/upload", uploadRoutes);
+router.use("/favorites", favoriteRoutes);
 
 // ─── Health check ─────────────────────────────────────────────────────────────
 router.get("/status", (req, res) => {

@@ -2,8 +2,9 @@
 
 import React from "react";
 import Link from "next/link";
-import { MapPin, Tag, Eye, ArrowRight, Package } from "lucide-react";
+import { MapPin, Tag, Eye, ArrowRight, Package, Heart } from "lucide-react";
 import { StatusChip } from "./StatusChip";
+import { useFavorites } from "@/hooks/useFavorites";
 
 interface ListingCardProps {
   _id: string;
@@ -31,6 +32,7 @@ export function ListingCard({
   className = "",
 }: ListingCardProps) {
   const finalHref = href || `/marketplace/${_id}`;
+  const { isFavorited, toggleFavorite, isLoading } = useFavorites("listing", _id);
 
   return (
     <div className={`
@@ -52,6 +54,19 @@ export function ListingCard({
         )}
         <div className="absolute top-4 left-4 z-10">
           <StatusChip label={category} type="primary" className="backdrop-blur-md bg-surface/60" />
+        </div>
+        <div className="absolute top-4 right-4 z-10">
+          <button 
+            onClick={toggleFavorite}
+            disabled={isLoading}
+            className={`w-9 h-9 rounded-full flex items-center justify-center backdrop-blur-md border transition-all ${
+              isFavorited 
+                ? "bg-error/20 border-error/50 text-error shadow-[0_0_15px_rgba(239,68,68,0.3)]" 
+                : "bg-surface/60 border-white/10 text-white hover:bg-white/10 hover:text-error hover:border-error/30"
+            }`}
+          >
+            <Heart size={16} className={isFavorited ? "fill-error" : ""} />
+          </button>
         </div>
         
         {/* Hover overlay glow */}
