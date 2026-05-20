@@ -21,7 +21,13 @@ api.interceptors.response.use(
     // If we get a 401, it means the session is invalid/expired
     if (error.response?.status === 401) {
       if (typeof window !== "undefined") {
-        window.location.href = "/login";
+        const publicPaths = ["/login", "/signup", "/forgot-password", "/reset-password", "/"];
+        const currentPath = window.location.pathname;
+        const isPublic = publicPaths.includes(currentPath);
+        
+        if (!isPublic) {
+          window.location.href = "/login";
+        }
       }
     }
 
